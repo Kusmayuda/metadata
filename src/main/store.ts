@@ -5,6 +5,7 @@ import { app, safeStorage } from 'electron'
 import {
   aiProviders,
   geminiModels,
+  MAX_KEYWORDS_PER_ASSET,
   marketplaceIds,
   type GeminiKeySummary,
   type MetadataDraft,
@@ -41,6 +42,24 @@ const defaultSettings: StudioSettings = {
 }
 
 let cachedData: StudioData | null = null
+
+function normalizeKeywords(value: unknown): string[] {
+  if (!Array.isArray(value)) return []
+  const seen = new Set<string>()
+  const normalized: string[] = []
+
+  for (const keyword of value) {
+    if (typeof keyword !== 'string') continue
+    const trimmed = keyword.trim()
+    const key = trimmed.toLocaleLowerCase()
+    if (!trimmed || seen.has(key)) continue
+    seen.add(key)
+    normalized.push(trimmed)
+    if (normalized.length >= MAX_KEYWORDS_PER_ASSET) break
+  }
+
+  return normalized
+}
 
 function dataPath(): string {
   return join(app.getPath('userData'), 'studio-data.json')
@@ -82,6 +101,7 @@ function normalizeDrafts(
       id,
       {
         ...draft,
+        keywords: normalizeKeywords(draft.keywords),
         marketplace: marketplaceIds.includes(draft.marketplace as (typeof marketplaceIds)[number])
           ? draft.marketplace
           : null
@@ -209,7 +229,7 @@ export async function saveDraft(draft: MetadataDraft): Promise<MetadataDraft> {
     ...draft,
     title: draft.title.trim(),
     description: draft.description.trim(),
-    keywords: [...new Set(draft.keywords.map((keyword) => keyword.trim()).filter(Boolean))],
+    keywords: normalizeKeywords(draft.keywords),
     updatedAt: new Date().toISOString()
   }
   await writeData({ ...data, drafts: { ...data.drafts, [draft.assetId]: normalized } })

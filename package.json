@@ -1,6 +1,6 @@
 {
   "name": "local-metadata-studio",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Local-first desktop metadata generator for microstock assets",
   "main": "./out/main/index.js",
   "author": "Local Metadata Studio",

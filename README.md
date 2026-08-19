@@ -14,6 +14,7 @@ Roadmap pengembangan lengkap tersedia di [PRD_Update.md](./PRD_Update.md).
 - Menggunakan Ollama lokal sebagai default atau Gemini 2.5 Flash/Flash-Lite sebagai provider cloud.
 - Menyimpan beberapa Gemini API key secara terenkripsi dan berpindah key otomatis saat key ditolak, terkena rate limit, atau layanan terganggu.
 - Membuat title, description, dan keywords terstruktur sesuai batas marketplace tujuan.
+- Membatasi maksimal 49 keyword per aset untuk seluruh marketplace dan input manual.
 - Memproses seluruh aset yang belum memiliki metadata secara berurutan.
 - Mengedit dan menyimpan draft metadata secara lokal.
 - Menyalin file ke folder output, menanam XMP/IPTC, lalu membaca ulang hasilnya untuk verifikasi.

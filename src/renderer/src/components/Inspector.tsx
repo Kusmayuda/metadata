@@ -7,6 +7,7 @@ import type {
   MarketplaceId,
   MetadataDraft
 } from '@shared/assets'
+import { MAX_KEYWORDS_PER_ASSET } from '@shared/assets'
 
 interface InspectorProps {
   asset: AssetRecord | null
@@ -202,12 +203,22 @@ function Inspector({
           <textarea
             value={currentDraft.keywords.join(', ')}
             onChange={(event) =>
-              update({ keywords: event.target.value.split(',').map((value) => value.trim()) })
+              update({
+                keywords: event.target.value
+                  .split(',')
+                  .map((value) => value.trim())
+                  .slice(0, MAX_KEYWORDS_PER_ASSET)
+              })
             }
             rows={3}
             placeholder="keyword satu, keyword dua, keyword tiga"
           />
-          <small>{currentDraft.keywords.filter(Boolean).length} keyword</small>
+          <small aria-live="polite">
+            {currentDraft.keywords.filter(Boolean).length}/{MAX_KEYWORDS_PER_ASSET} keyword
+            {currentDraft.keywords.filter(Boolean).length >= MAX_KEYWORDS_PER_ASSET
+              ? ' · batas tercapai'
+              : ''}
+          </small>
         </label>
 
         <div className="inspector-actions">

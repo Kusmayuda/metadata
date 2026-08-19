@@ -1,4 +1,4 @@
-import type { MarketplaceId, StudioSettings } from './assets'
+import { MAX_KEYWORDS_PER_ASSET, type MarketplaceId, type StudioSettings } from './assets'
 
 export interface MarketplaceProfile {
   id: MarketplaceId
@@ -37,11 +37,11 @@ export const marketplaceProfiles: MarketplaceProfile[] = [
   {
     id: 'shutterstock',
     label: 'Shutterstock',
-    summary: 'Judul faktual · 7–50 keyword',
+    summary: 'Judul faktual · 7–49 keyword',
     titleMax: 200,
     descriptionMax: 240,
     minKeywords: 7,
-    maxKeywords: 50,
+    maxKeywords: MAX_KEYWORDS_PER_ASSET,
     recommendedKeywords: 40,
     priorityKeywordCount: 10,
     requiresEnglish: true,
@@ -50,7 +50,7 @@ export const marketplaceProfiles: MarketplaceProfile[] = [
       'Avoid special characters and subjective or promotional claims.',
       'Do not include trademarks in commercial metadata.'
     ],
-    note: 'Profil komersial Shutterstock: judul faktual berbahasa Inggris dan 7–50 keyword relevan.'
+    note: 'Profil komersial Shutterstock dengan batas aplikasi maksimum 49 keyword relevan.'
   },
   {
     id: 'miricanvas',
@@ -73,11 +73,11 @@ export const marketplaceProfiles: MarketplaceProfile[] = [
   {
     id: 'freepik',
     label: 'Freepik',
-    summary: 'Judul SEO ringkas · 5–50 tag',
+    summary: 'Judul SEO ringkas · 5–49 tag',
     titleMax: 70,
     descriptionMax: 240,
     minKeywords: 5,
-    maxKeywords: 50,
+    maxKeywords: MAX_KEYWORDS_PER_ASSET,
     recommendedKeywords: 25,
     priorityKeywordCount: 10,
     requiresEnglish: true,
@@ -86,16 +86,16 @@ export const marketplaceProfiles: MarketplaceProfile[] = [
       'Prefer English singular keywords and useful compound phrases.',
       'Do not use file-format or software tags such as AI, EPS, SVG, or Illustrator.'
     ],
-    note: 'Mengikuti panduan Freepik: 5–50 tag, sekitar 20–25 direkomendasikan, tanpa nama format atau software.'
+    note: 'Profil Freepik dibatasi aplikasi hingga 49 tag; sekitar 20–25 direkomendasikan, tanpa nama format atau software.'
   },
   {
     id: 'vecteezy',
     label: 'Vecteezy',
-    summary: 'Judul ≤100 · 5–50 keyword',
+    summary: 'Judul ≤100 · 5–49 keyword',
     titleMax: 100,
     descriptionMax: 240,
     minKeywords: 5,
-    maxKeywords: 50,
+    maxKeywords: MAX_KEYWORDS_PER_ASSET,
     recommendedKeywords: 25,
     priorityKeywordCount: 5,
     requiresEnglish: true,
@@ -104,16 +104,16 @@ export const marketplaceProfiles: MarketplaceProfile[] = [
       'Put the five most important keywords first and prefer singular English terms.',
       'Do not use brands, file types, content types, or AI-generated labels as keywords.'
     ],
-    note: 'Mengikuti panduan Vecteezy: 20–30 keyword direkomendasikan, lima terpenting di awal, maksimal 50.'
+    note: 'Profil Vecteezy: 20–30 keyword direkomendasikan, lima terpenting di awal, dan batas aplikasi 49.'
   },
   {
     id: 'depositphotos',
     label: 'Depositphotos',
-    summary: 'Metadata faktual · 5–50 keyword',
+    summary: 'Metadata faktual · 5–49 keyword',
     titleMax: 100,
     descriptionMax: 240,
     minKeywords: 5,
-    maxKeywords: 50,
+    maxKeywords: MAX_KEYWORDS_PER_ASSET,
     recommendedKeywords: 30,
     priorityKeywordCount: 10,
     requiresEnglish: true,
@@ -133,6 +133,7 @@ export function getMarketplaceProfile(id: MarketplaceId): MarketplaceProfile {
 export function getEffectiveKeywordCount(settings: StudioSettings): number {
   const profile = getMarketplaceProfile(settings.marketplace)
   return Math.min(
+    MAX_KEYWORDS_PER_ASSET,
     profile.maxKeywords,
     Math.max(profile.minKeywords, Math.round(settings.keywordCount))
   )

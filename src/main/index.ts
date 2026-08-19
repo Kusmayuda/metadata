@@ -19,7 +19,7 @@ import type {
   ScanResult,
   StudioSettings
 } from '../shared/assets'
-import { marketplaceIds } from '../shared/assets'
+import { marketplaceIds, MAX_KEYWORDS_PER_ASSET } from '../shared/assets'
 import { generateWithAiProvider, testAiProvider } from './ai'
 import { exportMetadata } from './export'
 import { prepareOutputFolder, writeMetadataCopy } from './metadataWriter'
@@ -211,6 +211,7 @@ function isValidDraft(value: unknown): value is MetadataDraft {
     typeof draft.title === 'string' &&
     typeof draft.description === 'string' &&
     Array.isArray(draft.keywords) &&
+    draft.keywords.length <= MAX_KEYWORDS_PER_ASSET &&
     draft.keywords.every((keyword) => typeof keyword === 'string') &&
     (draft.marketplace === null ||
       marketplaceIds.includes(draft.marketplace as (typeof marketplaceIds)[number]))

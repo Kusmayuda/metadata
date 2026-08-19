@@ -243,6 +243,7 @@ Mencegah metadata yang pasti melanggar aturan deterministik dan menandai risiko 
 
 - `FR-VAL-01` Validator memakai profil marketplace terversi.
 - `FR-VAL-02` Memeriksa panjang judul/deskripsi, jumlah keyword, bahasa, karakter terlarang, keyword duplikat, dan field wajib.
+- `FR-VAL-02A` Batas produk bersifat global: satu aset tidak boleh memiliki lebih dari 49 keyword, termasuk pada marketplace yang menerima lebih banyak.
 - `FR-VAL-03` Memeriksa urutan keyword dan memberi bobot lebih besar pada keyword utama.
 - `FR-VAL-04` Menandai potensi trademark, nama brand, nama artis, informasi pribadi, spam, serta kata yang tidak relevan.
 - `FR-VAL-05` Memvalidasi kategori dan atribut submission bila diwajibkan.
@@ -254,14 +255,14 @@ Mencegah metadata yang pasti melanggar aturan deterministik dan menandai risiko 
 
 ### Baseline aturan utama
 
-| Marketplace   | Validasi awal                                                                                          |
-| ------------- | ------------------------------------------------------------------------------------------------------ |
-| Adobe Stock   | Judul ringkas, bahasa konsisten, keyword relevan dan terurut, batas profil, top keyword diprioritaskan |
-| Shutterstock  | Bahasa Inggris, title/description faktual, 7–50 keyword, minimal satu kategori                         |
-| MiriCanvas    | Batas dan field mengikuti profil yang telah diverifikasi dari dokumentasi resmi terbaru                |
-| Freepik       | Judul/keyword/kategori serta label AI mengikuti aturan kontributor resmi terbaru                       |
-| Vecteezy      | Title, keyword, kategori, lisensi, dan atribut konten mengikuti aturan resmi terbaru                   |
-| Depositphotos | Title/description, keyword, kategori, serta atribut model/property mengikuti aturan resmi terbaru      |
+| Marketplace   | Validasi awal                                                                                               |
+| ------------- | ----------------------------------------------------------------------------------------------------------- |
+| Adobe Stock   | Judul ringkas, bahasa konsisten, keyword relevan dan terurut, batas profil, top keyword diprioritaskan      |
+| Shutterstock  | Bahasa Inggris, title/description faktual, 7–49 keyword sesuai batas global aplikasi, minimal satu kategori |
+| MiriCanvas    | Batas dan field mengikuti profil yang telah diverifikasi dari dokumentasi resmi terbaru                     |
+| Freepik       | Judul/keyword/kategori serta label AI mengikuti aturan kontributor resmi terbaru                            |
+| Vecteezy      | Title, keyword, kategori, lisensi, dan atribut konten mengikuti aturan resmi terbaru                        |
+| Depositphotos | Title/description, keyword, kategori, serta atribut model/property mengikuti aturan resmi terbaru           |
 
 Aturan MiriCanvas, Freepik, Vecteezy, dan Depositphotos harus melalui audit dokumentasi resmi sebelum validator dinyatakan production-ready.
 
@@ -917,6 +918,7 @@ Sebelum dependency baru dibundel:
 8. Update dipasang setelah download dan restart pengguna.
 9. Secret tidak masuk preset, report, log, atau repository.
 10. Browser automation portal bukan bagian dari scope v1.0.0.
+11. Seluruh profil marketplace dibatasi maksimal 49 keyword per aset.
 
 ## 39. Keputusan yang masih terbuka
 
@@ -972,6 +974,7 @@ Aturan marketplace harus diperiksa ulang sebelum setiap minor release yang mengu
 
 ## 43. Riwayat perubahan dokumen
 
-| Tanggal         | Versi dokumen | Perubahan                                 |
-| --------------- | ------------- | ----------------------------------------- |
-| 19 Agustus 2026 | 1.0-draft     | Dokumen awal roadmap v0.7.0 sampai v1.0.0 |
+| Tanggal         | Versi dokumen | Perubahan                                            |
+| --------------- | ------------- | ---------------------------------------------------- |
+| 19 Agustus 2026 | 1.0-draft     | Dokumen awal roadmap v0.7.0 sampai v1.0.0            |
+| 19 Agustus 2026 | 1.1-draft     | Menetapkan batas global maksimal 49 keyword per aset |

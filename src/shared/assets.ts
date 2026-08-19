@@ -1,4 +1,5 @@
 export const assetKinds = ['image', 'video', 'vector'] as const
+export const MAX_KEYWORDS_PER_ASSET = 49
 
 export type AssetKind = (typeof assetKinds)[number]
 
