@@ -2,6 +2,8 @@
 
 Aplikasi desktop Windows yang memindai koleksi gambar, video, dan vector secara lokal. Tujuan akhirnya adalah membuat title, description, dan keywords untuk workflow microstock tanpa mengunggah file kecuali pengguna memilih provider AI cloud.
 
+Roadmap pengembangan lengkap tersedia di [PRD_Update.md](./PRD_Update.md).
+
 ## Fitur v0.6.0
 
 - Memilih dan memindai folder secara rekursif.
